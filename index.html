@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pokémon Card Value Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="title">
+      <h1>Pokémon Card Value Tracker</h1>
+      <p>Add photos, look up prices, and track value over time. Data stays in your browser.</p>
+    </div>
+    <div class="actions">
+      <button id="refreshBtn">Refresh Prices</button>
+      <button id="exportBtn">Export</button>
+      <label class="import-label">
+        <input id="importInput" type="file" accept="application/json" hidden>
+        <span>Import</span>
+      </label>
+      <button id="apiKeyBtn">API Key</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card add-card">
+      <h2>Add a Card</h2>
+
+      <div class="field">
+        <label>Photo or scan</label>
+        <div class="row gap">
+          <label class="file-label">
+            <input id="fileInput" type="file" accept="image/*" hidden>
+            <span>Upload</span>
+          </label>
+          <button id="cameraBtn">Camera</button>
+        </div>
+        <div id="photoPreview" class="photo-preview hidden"></div>
+      </div>
+
+      <div class="two">
+        <div class="field">
+          <label>Card name</label>
+          <input id="nameInput" placeholder="e.g., Charizard" />
+        </div>
+        <div class="field">
+          <label>No.</label>
+          <input id="numberInput" placeholder="e.g., 4/102" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Set</label>
+        <input id="setInput" placeholder="e.g., Base Set" />
+      </div>
+
+      <button id="addBtn" class="primary">Add to Collection</button>
+      <p class="hint">Tip: With an API key, the app auto-fills official images & prices when possible.</p>
+    </section>
+
+    <section class="card portfolio">
+      <div class="portfolio-header">
+        <h2>Portfolio</h2>
+        <div class="total">Total value: <b id="totalValue">—</b></div>
+      </div>
+      <div id="cards" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <!-- Simple modal for API key -->
+  <dialog id="apiDialog">
+    <form method="dialog" class="dialog-form">
+      <h3>PokémonTCG.io API Key</h3>
+      <p>Paste your <b>PokémonTCG.io</b> API key to enable automatic search & live prices.</p>
+      <input id="apiKeyInput" placeholder="pk_live_..." />
+      <label class="row gap small">
+        <input type="checkbox" id="autoTrackChk" checked>
+        <span>Append to price history on refresh</span>
+      </label>
+      <div class="row gap end">
+        <button value="cancel">Cancel</button>
+        <button id="saveApiBtn" class="primary" value="default">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Minimal camera overlay -->
+  <dialog id="cameraDialog">
+    <div class="camera-wrap">
+      <video id="cameraVideo" autoplay playsinline></video>
+      <div class="row gap end">
+        <button id="cameraCancel">Cancel</button>
+        <button id="cameraSnap" class="primary">Snap</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <small>Built as a static site — no server required.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
